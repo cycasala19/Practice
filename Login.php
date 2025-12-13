@@ -1,17 +1,23 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: index.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login</title>
+    <title>Home</title>
 </head>
 <body>
 
-<h2>Login</h2>
+<h2>Welcome!</h2>
+<p>You are logged in.</p>
 
-<form action="process.php" method="POST">
-    <input type="text" name="username" placeholder="Username" required><br><br>
-    <input type="password" name="password" placeholder="Password" required><br><br>
-    <button type="submit">Login</button>
-</form>
+<a href="logout.php">Logout</a>
 
 </body>
 </html>
